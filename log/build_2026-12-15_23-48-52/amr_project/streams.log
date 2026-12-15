@@ -1,0 +1,16 @@
+[1.461s] Invoking command in '/home/sreenath_asn/nav2_ws/build/amr_project': PYTHONPATH=/home/sreenath_asn/nav2_ws/build/amr_project/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/sreenath_asn/nav2_ws/install/amr_project/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/sreenath_asn/nav2_ws/build/amr_project/build --no-deps symlink_data
+[1.882s] running develop
+[2.124s] running egg_info
+[2.124s] writing amr_project.egg-info/PKG-INFO
+[2.125s] writing dependency_links to amr_project.egg-info/dependency_links.txt
+[2.125s] writing entry points to amr_project.egg-info/entry_points.txt
+[2.125s] writing requirements to amr_project.egg-info/requires.txt
+[2.125s] writing top-level names to amr_project.egg-info/top_level.txt
+[2.128s] reading manifest file 'amr_project.egg-info/SOURCES.txt'
+[2.128s] writing manifest file 'amr_project.egg-info/SOURCES.txt'
+[2.131s] running build_ext
+[2.131s] Creating /home/sreenath_asn/nav2_ws/install/amr_project/lib/python3.10/site-packages/amr-project.egg-link (link to .)
+[2.132s] 
+[2.132s] Installed /home/sreenath_asn/nav2_ws/build/amr_project
+[2.132s] running symlink_data
+[2.171s] Invoked command in '/home/sreenath_asn/nav2_ws/build/amr_project' returned '0': PYTHONPATH=/home/sreenath_asn/nav2_ws/build/amr_project/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/sreenath_asn/nav2_ws/install/amr_project/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/sreenath_asn/nav2_ws/build/amr_project/build --no-deps symlink_data
