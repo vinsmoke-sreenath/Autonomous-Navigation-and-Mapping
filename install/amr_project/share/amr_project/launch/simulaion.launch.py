@@ -1,1 +1,0 @@
-/home/sreenath_asn/nav2_ws/build/amr_project/launch/simulaion.launch.py
