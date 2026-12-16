@@ -4,6 +4,7 @@ from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitut
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
+from launch.conditions import UnlessCondition
 
 
 def generate_launch_description():
@@ -48,12 +49,13 @@ def generate_launch_description():
             }]
         ),
 
+
         Node(
             package='joint_state_publisher_gui',
             executable='joint_state_publisher_gui',
             name='joint_state_publisher_gui',
             output='screen',
-            parameters=[{'use_sim_time': use_sim_time}]
+            condition=UnlessCondition(use_sim_time)
         ),
 
         Node(
