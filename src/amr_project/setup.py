@@ -33,6 +33,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'frontier_detector = amr_project.frontier_detection:main',
         ],
     },
 )
