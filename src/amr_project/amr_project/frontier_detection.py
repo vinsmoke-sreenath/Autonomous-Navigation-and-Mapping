@@ -96,6 +96,21 @@ def find_frontiers(data, w, h, robot_cell, min_size):
     return frontiers
 
 
+def make_wall_offsets(radius_cells):
+    """All (dx, dy) steps that stay within the given radius."""
+    r = radius_cells
+    return [(dx, dy) for dy in range(-r, r + 1) for dx in range(-r, r + 1)
+            if dx * dx + dy * dy <= r * r]
+
+
+def near_wall(data, w, h, x, y, offsets):
+    """True if any occupied cell is within the radius of (x, y)."""
+    for dx, dy in offsets:
+        nx, ny = x + dx, y + dy
+        if 0 <= nx < w and 0 <= ny < h and data[ny * w + nx] >= 50:
+            return True
+    return False
+
 def median_cell(frontier):
     """The frontier cell closest to the median x and median y."""
     mx = median(c[0] for c in frontier)
@@ -116,6 +131,8 @@ class FrontierDetector(Node):
     def __init__(self):
         super().__init__('frontier_detector')
         self.min_size = self.declare_parameter('min_frontier_size', 10).value
+        self.wall_clearance = self.declare_parameter('wall_clearance', 0.30).value  # metres
+        self.wall_offsets = None
         self.map = None
 
         map_qos = QoSProfile(depth=1,
@@ -157,8 +174,14 @@ class FrontierDetector(Node):
         frontiers = find_frontiers(self.map.data, info.width, info.height,
                                    robot_cell, self.min_size)
 
-        self.get_logger().info(f'{len(frontiers)} frontiers found',
-                               throttle_duration_sec=2.0)
+                # Drop frontier cells hugging a wall: the robot cannot stand there
+        if self.wall_offsets is None:
+            self.wall_offsets = make_wall_offsets(round(self.wall_clearance / res))
+        frontiers = [[c for c in f if not near_wall(self.map.data, info.width, info.height, c[0], c[1], self.wall_offsets)]
+                    for f in frontiers]
+        frontiers = [f for f in frontiers if len(f) >= self.min_size]
+
+        self.get_logger().info(f'{len(frontiers)} frontiers found', throttle_duration_sec=2.0)
         self.publish_markers(frontiers, res, ox, oy)
 
     def publish_markers(self, frontiers, res, ox, oy):

@@ -8,6 +8,7 @@ Panels:
         - /Status1
         - /RobotModel1
         - /Map1/Topic1
+        - /MarkerArray1
       Splitter Ratio: 0.5
     Tree Height: 556
   - Class: rviz_common/Selection
@@ -286,6 +287,19 @@ Visualization Manager:
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: /plan
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: MarkerArray
+      Namespaces:
+        frontier_cells: true
+        frontier_medians: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /frontiers
       Value: true
   Enabled: true
   Global Options:
